@@ -1,0 +1,5 @@
+Telesiege Station;Station;Plateau;8;Telesiege;1200
+Telecabine Pic;Plateau;Pic;10;Telecabine;1500
+Telesiege Sommet;Pic;Sommet;6;Telesiege;900
+Teleski Vallee;Vallee;Village;4;Teleski;400
+Telesiege Village;Village;Plateau;9;Telesiege;1300
