@@ -1,0 +1,5 @@
+# nom;depart;arrivee;duree(min);type;longueur(m)
+TS Milieu;Bas;Milieu;7;Telesiege;1400
+TK Haut;Milieu;Haut;6;Teleski;1200
+TC Crete;Haut;Crete;5;Telecabine;800
+TK Foret;Foret;Milieu;4;Teleski;600
