@@ -75,6 +75,29 @@ public class Test {
         System.out.println("Pic -> Pic (0 liaison) : " + c4.liaisons.size() + " liaison");
     }
 
+    public static void testAdministrateur(DomaineSkiable domaine) {
+        System.out.println("\nAdministrateur");
+        Administrateur admin = new Administrateur();
+        Sommet village = domaine.getSommet("Village");
+        Sommet pic = domaine.getSommet("Pic");
+        Liaison telecabine = domaine.getLiaison("Telecabine Pic");
+
+        admin.fermerLiaison(telecabine);
+        System.out.println("Telecabine fermee, debutant (false) : " + telecabine.estAccessible(1));
+        Itineraire c = RechercheItineraire.dijkstra(domaine, village, pic, 1, "duree");
+        if (c == null)
+            System.out.println("Village -> Pic sans telecabine (aucun) : aucun itineraire");
+        else
+            System.out.println("Village -> Pic sans telecabine (aucun) : " + c.calculerDuree());
+
+        admin.ouvrirLiaison(telecabine);
+        System.out.println("Telecabine rouverte (true) : " + telecabine.estAccessible(1));
+        Piste aigles = (Piste) domaine.getLiaison("Les Aigles");
+        admin.fermerLiaison(aigles);
+        System.out.println("Piste fermee, confirme (false) : " + aigles.estAccessible(2));
+        admin.ouvrirLiaison(aigles);
+    }
+
     public static void lancer(DomaineSkiable domaine) {
         System.out.println("\nTESTS");
         testChargement(domaine);
@@ -84,5 +107,6 @@ public class Test {
         testDuree(domaine);
         testProchainSommet();
         testDijkstra(domaine);
+        testAdministrateur(domaine);
     }
 }
