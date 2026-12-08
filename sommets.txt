@@ -1,0 +1,9 @@
+# nom;altitude(m)
+Station;1200
+Village;1400
+Plateau;1600
+Col;1800
+Pic;2200
+Sommet;2500
+Refuge;1900
+Vallee;1300
