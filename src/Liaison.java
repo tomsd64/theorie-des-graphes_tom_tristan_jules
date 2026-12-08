@@ -1,10 +1,13 @@
+package modele;
+
+// une liaison = un arc du graphe, Piste et RemonteeMecanique heritent de cette classe
 public class Liaison {
 
-    String nom;
-    Sommet depart, arrivee;
-    double duree;
-    double longueur;
-    boolean ouverte = true;
+    public String nom;
+    public Sommet depart, arrivee;
+    public double duree;      // en min
+    public double longueur;   // en m
+    public boolean ouverte = true;   // l'admin peut la changer
 
     public Liaison(String nom, Sommet depart, Sommet arrivee, double duree, double longueur) {
         this.nom = nom;
@@ -14,6 +17,7 @@ public class Liaison {
         this.longueur = longueur;
     }
 
+    // une remontee c'est pour tout le monde, il faut juste qu'elle soit ouverte
     public boolean estAccessible(int niveau) {
         return ouverte;
     }

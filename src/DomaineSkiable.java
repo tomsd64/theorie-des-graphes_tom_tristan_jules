@@ -1,21 +1,34 @@
+package modele;
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+// notre graphe : la liste des sommets et la liste des liaisons de la station
 public class DomaineSkiable {
 
-    ArrayList<Sommet> sommets = new ArrayList<>();
-    ArrayList<Liaison> liaisons = new ArrayList<>();
+    public String nom;
+    public ArrayList<Sommet> sommets = new ArrayList<>();
+    public ArrayList<Liaison> liaisons = new ArrayList<>();
+
+    public DomaineSkiable(String nom) {
+        this.nom = nom;
+    }
+
+    // ajout des sommets et des liaisons
 
     public void ajouterSommet(Sommet s) {
         sommets.add(s);
     }
 
+    // on met la liaison dans la liste et aussi dans les voisins de son sommet de depart
     public void ajouterLiaison(Liaison l) {
         liaisons.add(l);
         l.depart.voisins.add(l);
     }
+
+    // pour retrouver un sommet ou une liaison avec son nom
 
     public Sommet getSommet(String nom) {
         for (int i = 0; i < sommets.size(); i++)
@@ -31,17 +44,21 @@ public class DomaineSkiable {
         return null;
     }
 
+    // affiche tout le domaine (pour le choix 4 du menu)
+
     public void afficherEtat() {
         int ouvertes = 0;
 
-        System.out.println("\n  ETAT DU DOMAINE ");
+        System.out.println("\n===== ETAT DU DOMAINE : " + nom + " =====");
 
+        // les sommets et leur altitude
         System.out.println("\nSommets (" + sommets.size() + ") :");
         for (int i = 0; i < sommets.size(); i++) {
             Sommet s = sommets.get(i);
             System.out.println("  " + s.nom + " - " + s.altitude + " m");
         }
 
+        // les pistes, on les trouve avec instanceof
         System.out.println("\nPistes :");
         for (int i = 0; i < liaisons.size(); i++) {
             Liaison l = liaisons.get(i);
@@ -57,6 +74,7 @@ public class DomaineSkiable {
             }
         }
 
+        // pareil pour les remontees
         System.out.println("\nRemontees :");
         for (int i = 0; i < liaisons.size(); i++) {
             Liaison l = liaisons.get(i);
@@ -67,6 +85,7 @@ public class DomaineSkiable {
             }
         }
 
+        // on compte combien sont ouvertes
         for (int i = 0; i < liaisons.size(); i++)
             if (liaisons.get(i).ouverte)
                 ouvertes++;
@@ -81,26 +100,42 @@ public class DomaineSkiable {
             return "[FERMEE] ";
     }
 
-    public void chargerDonnees() throws FileNotFoundException {
+    // on lit les 3 fichiers du dossier du domaine
+    // une ligne = un element, les infos sont separees par des ;
+    // on saute les lignes vides et celles avec # (c'est nos commentaires)
 
-        Scanner sc = new Scanner(new File("sommets.txt"));
+    public void chargerDonnees(String dossier) throws FileNotFoundException {
+
+        // les sommets : nom;altitude
+        Scanner sc = new Scanner(new File(dossier + "/sommets.txt"));
         while (sc.hasNextLine()) {
-            String[] t = sc.nextLine().trim().split(";");
+            String ligne = sc.nextLine().trim();
+            if (ligne.isEmpty() || ligne.startsWith("#"))
+                continue;
+            String[] t = ligne.split(";");
             ajouterSommet(new Sommet(t[0], Double.parseDouble(t[1])));
         }
         sc.close();
 
-        sc = new Scanner(new File("pistes.txt"));
+        // les pistes : nom;depart;arrivee;duree;difficulte;longueur
+        sc = new Scanner(new File(dossier + "/pistes.txt"));
         while (sc.hasNextLine()) {
-            String[] t = sc.nextLine().trim().split(";");
+            String ligne = sc.nextLine().trim();
+            if (ligne.isEmpty() || ligne.startsWith("#"))
+                continue;
+            String[] t = ligne.split(";");
             ajouterLiaison(new Piste(t[0], getSommet(t[1]), getSommet(t[2]),
                     Double.parseDouble(t[3]), Integer.parseInt(t[4]), Double.parseDouble(t[5])));
         }
         sc.close();
 
-        sc = new Scanner(new File("remontees.txt"));
+        // les remontees : nom;depart;arrivee;duree;type;longueur
+        sc = new Scanner(new File(dossier + "/remontees.txt"));
         while (sc.hasNextLine()) {
-            String[] t = sc.nextLine().trim().split(";");
+            String ligne = sc.nextLine().trim();
+            if (ligne.isEmpty() || ligne.startsWith("#"))
+                continue;
+            String[] t = ligne.split(";");
             ajouterLiaison(new RemonteeMecanique(t[0], getSommet(t[1]), getSommet(t[2]),
                     Double.parseDouble(t[3]), t[4], Double.parseDouble(t[5])));
         }

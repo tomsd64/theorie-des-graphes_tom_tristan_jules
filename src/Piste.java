@@ -1,6 +1,9 @@
+package modele;
+
+// une piste ca descend, difficulte 1 = facile et 2 = difficile
 public class Piste extends Liaison {
 
-    int difficulte;
+    public int difficulte;
 
     public Piste(String nom, Sommet depart, Sommet arrivee,
                  double duree, int difficulte, double longueur) {
@@ -8,6 +11,8 @@ public class Piste extends Liaison {
         this.difficulte = difficulte;
     }
 
+    // on redefinit la methode : si la piste est fermee personne peut la prendre,
+    // et une piste difficile c'est que pour les confirmes
     public boolean estAccessible(int niveau) {
         if (ouverte == false)
             return false;
