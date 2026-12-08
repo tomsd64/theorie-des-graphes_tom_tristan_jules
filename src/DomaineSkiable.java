@@ -26,14 +26,14 @@ public class DomaineSkiable {
 
     public void chargerDonnees() throws FileNotFoundException {
 
-        Scanner sc = new Scanner(new File("sommets.txt"));
+        Scanner sc = new Scanner(new File("data/sommets.txt"));
         while (sc.hasNextLine()) {
             String[] t = sc.nextLine().trim().split(";");
             ajouterSommet(new Sommet(t[0], Double.parseDouble(t[1])));
         }
         sc.close();
 
-        sc = new Scanner(new File("pistes.txt"));
+        sc = new Scanner(new File("data/pistes.txt"));
         while (sc.hasNextLine()) {
             String[] t = sc.nextLine().trim().split(";");
             ajouterLiaison(new Piste(t[0], getSommet(t[1]), getSommet(t[2]),
@@ -41,7 +41,7 @@ public class DomaineSkiable {
         }
         sc.close();
 
-        sc = new Scanner(new File("remontees.txt"));
+        sc = new Scanner(new File("data/remontees.txt"));
         while (sc.hasNextLine()) {
             String[] t = sc.nextLine().trim().split(";");
             ajouterLiaison(new RemonteeMecanique(t[0], getSommet(t[1]), getSommet(t[2]),
