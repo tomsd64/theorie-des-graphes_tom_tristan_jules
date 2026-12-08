@@ -6,8 +6,15 @@ public class Itineraire {
 
     public double calculerDuree() {
         double total = 0;
-        for (Liaison l : liaisons)
-            total += l.duree;
+        for (int i = 0; i < liaisons.size(); i++)
+            total += liaisons.get(i).duree;
+        return total;
+    }
+
+    public double calculerDistance() {
+        double total = 0;
+        for (int i = 0; i < liaisons.size(); i++)
+            total += liaisons.get(i).longueur;
         return total;
     }
 }
