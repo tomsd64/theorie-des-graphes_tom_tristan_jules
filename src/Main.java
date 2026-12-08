@@ -7,6 +7,7 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
         DomaineSkiable domaine = new DomaineSkiable();
+        Administrateur admin = new Administrateur();
 
         domaine.chargerDonnees();
         Plan.afficher();
@@ -14,9 +15,10 @@ public class Main {
         int choix = -1;
 
         while (choix != 0) {
-            System.out.println("\nSNOWRIDE =====");
+            System.out.println("\nSNOWRIDE");
             System.out.println("1. Rechercher un itineraire");
             System.out.println("2. Lancer les tests");
+            System.out.println("3. Mode administrateur");
             System.out.println("0. Quitter");
             System.out.print("Choix : ");
             choix = sc.nextInt();
@@ -60,6 +62,30 @@ public class Main {
 
             if (choix == 2) {
                 Test.lancer(domaine);
+            }
+
+            if (choix == 3) {
+                System.out.println("\nEtat des pistes et remontees :");
+                admin.afficherEtat(domaine);
+
+                sc.nextLine();
+                System.out.print("Nom de la piste ou remontee : ");
+                Liaison l = domaine.getLiaison(sc.nextLine().trim());
+
+                if (l == null) {
+                    System.out.println("Liaison inconnue");
+                    continue;
+                }
+
+                System.out.print("1. Ouvrir  2. Fermer : ");
+                int action = sc.nextInt();
+                if (action == 1) {
+                    admin.ouvrirLiaison(l);
+                    System.out.println(l.nom + " est ouverte");
+                } else if (action == 2) {
+                    admin.fermerLiaison(l);
+                    System.out.println(l.nom + " est fermee");
+                }
             }
         }
         sc.close();
