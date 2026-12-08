@@ -1,7 +1,0 @@
-# nom;altitude(m)
-Bas;1000
-Foret;1300
-Milieu;1500
-Lac;1700
-Haut;2000
-Crete;2300
