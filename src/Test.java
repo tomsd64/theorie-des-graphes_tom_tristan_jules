@@ -1,11 +1,27 @@
+package test;
+
+import java.io.FileNotFoundException;
+
+import algo.RechercheItineraire;
+import modele.Administrateur;
+import modele.DomaineSkiable;
+import modele.Itineraire;
+import modele.Liaison;
+import modele.Piste;
+import modele.RemonteeMecanique;
+import modele.Sommet;
+
+// nos tests, on les fait sur Les_Cimes, le resultat attendu est entre parentheses
 public class Test {
 
+    // on verifie qu'on a bien tout charge
     public static void testChargement(DomaineSkiable domaine) {
         System.out.println("\nchargement");
         System.out.println("Nbsommets (8) : " + domaine.sommets.size());
         System.out.println("Nb liaisons (17) : " + domaine.liaisons.size());
     }
 
+    // test de getSommet
     public static void testGetSommet(DomaineSkiable domaine) {
         System.out.println("\ngetSommet");
         System.out.println("Pic (Pic) : " + domaine.getSommet("Pic").nom);
@@ -13,6 +29,7 @@ public class Test {
         System.out.println("Paris (null) : " + domaine.getSommet("Paris"));
     }
 
+    // on regarde les voisins du Plateau
     public static void testVoisins(DomaineSkiable domaine) {
         System.out.println("\nvoisins du Plateau");
         System.out.println("(La Station, Le Retour, Telecabine Pic)");
@@ -21,6 +38,7 @@ public class Test {
             System.out.println("  " + plateau.voisins.get(i).nom);
     }
 
+    // test de estAccessible avec les niveaux
     public static void testAccessible() {
         System.out.println("\nestAccessible");
         Sommet a = new Sommet("A", 2000);
@@ -34,6 +52,7 @@ public class Test {
         System.out.println("Remontee, debutant (true) : " + remontee.estAccessible(1));
     }
 
+    // test du calcul de la duree
     public static void testDuree(DomaineSkiable domaine) {
         System.out.println("\ncalculerDuree");
         Itineraire it = new Itineraire();
@@ -43,6 +62,7 @@ public class Test {
         System.out.println("Les Aigles + Le Col (12.0) : " + it.calculerDuree());
     }
 
+    // test de trouverProchainSommet
     public static void testProchainSommet() {
         System.out.println("\ntrouverProchainSommet");
         double[] couts = {5, 2, 8};
@@ -55,6 +75,7 @@ public class Test {
         System.out.println("Tout est visite (-1) : " + RechercheItineraire.trouverProchainSommet(couts, visites));
     }
 
+    // tests de dijkstra sur des trajets qu'on a calcule a la main
     public static void testDijkstra(DomaineSkiable domaine) {
         System.out.println("\nTest de Dijkstra");
         Sommet village = domaine.getSommet("Village");
@@ -75,6 +96,7 @@ public class Test {
         System.out.println("Pic -> Pic (0 liaison) : " + c4.liaisons.size() + " liaison");
     }
 
+    // on ferme la telecabine et on verifie que dijkstra la prend plus
     public static void testAdministrateur(DomaineSkiable domaine) {
         System.out.println("\nAdministrateur");
         Administrateur admin = new Administrateur();
@@ -98,8 +120,12 @@ public class Test {
         admin.ouvrirLiaison(aigles);
     }
 
-    public static void lancer(DomaineSkiable domaine) {
-        System.out.println("\nTESTS");
+    // on charge Les_Cimes et on lance tous les tests
+    public static void lancer() throws FileNotFoundException {
+        DomaineSkiable domaine = new DomaineSkiable("Les_Cimes");
+        domaine.chargerDonnees("domaines/Les_Cimes");
+
+        System.out.println("\nTESTS (domaine Les_Cimes)");
         testChargement(domaine);
         testGetSommet(domaine);
         testVoisins(domaine);
